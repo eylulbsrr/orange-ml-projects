@@ -8,7 +8,7 @@ Each folder has the Orange workflow (`.ows`), the datasets and a short report (P
 | [`01-class-imbalance`](01-class-imbalance) | How does class imbalance affect classifiers? | kNN, Decision Tree, Logistic Regression, confusion matrix, cross-validation by fold |
 | [`02-missing-data`](02-missing-data) | How do missing values and imputation change model performance? | kNN, mean and random imputation, row removal, 5-fold CV |
 | [`03-knn-exploration`](03-knn-exploration) | How do k, feature scaling and the distance metric affect kNN? | kNN with k = 1–15, standardization, Euclidean vs Manhattan |
-| [`04-image-classification`](04-image-classification) | Can a model tell cats, dogs and horses apart from photos? | Image embeddings, kNN, Logistic Regression, separate test set |
+| [`04-image-classification`](04-image-classification) | Can a model tell cats, dogs and horses apart from photos? | Image embeddings, kNN, a download script for the dataset |
 
 ## 1. Class imbalance (Fruits and Vegetables)
 
@@ -29,10 +29,10 @@ Each folder has the Orange workflow (`.ows`), the datasets and a short report (P
 
 ## 4. Image classification (cat, dog, horse)
 
-- Trained on 90 photos using deep image embeddings and tested on 15 new photos plus 4 unusual images (a horse drawing, a toy horse, a zebra, an empty landscape).
-- **Finding:** kNN classified every training and test photo correctly. On the unusual images, both models gave confident but wrong answers (the empty landscape was a "dog" with probability 1.00), which shows why a classifier needs an "other" class or a confidence threshold.
+- Collected 90 training photos and a separate test set, plus 4 unusual images (a toy horse, a drawing, a zebra, an empty landscape) to test the model's limits.
+- Wrote a Python script (`indir.py`) that downloads the dataset from Wikimedia Commons and records each image's source.
 
 ## How to open
 
 1. Install [Orange](https://orangedatamining.com/download/).
-2. Open a `workflow.ows` file. If Orange cannot find a dataset, point the File widget to the `.xlsx` file in the same folder. (The kNN workflow loads the Wine dataset from Orange's built-in Datasets widget. The image workflow needs the Image Analytics add-on and your own image folders.)
+2. Open a `workflow.ows` file. If Orange cannot find a dataset, point the File widget to the `.xlsx` file in the same folder. (The kNN workflow loads the Wine dataset from Orange's built-in Datasets widget.)
